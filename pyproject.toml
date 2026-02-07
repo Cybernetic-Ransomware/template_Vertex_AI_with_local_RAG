@@ -1,0 +1,38 @@
+[project]
+name = "architektoniczne"
+version = "0.1.0"
+description = "Vertex AI + Qdrant examples for Gemini and RAG workflows"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.14"
+dependencies = [
+    "bs4>=0.0.2",
+    "python-decouple>=3.8",
+    "qdrant-client>=1.16.2",
+    "requests>=2.32.5",
+    "vertexai>=1.71.1",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.5.1",
+    "ruff>=0.15.0",
+    "ty>=0.0.15",
+]
+
+
+[tool.ruff]
+extend-exclude = []
+line-length = 124
+exclude = ["tests/*"]
+
+[tool.ruff.format]
+docstring-code-format = true
+docstring-code-line-length = 124
+
+[tool.ruff.lint]
+select = ["E", "F", "UP", "B", "SIM", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["F401", "F841"]
+"test_*.py" = ["F401", "F841"]
